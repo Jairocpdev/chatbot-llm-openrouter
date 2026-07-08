@@ -1,6 +1,10 @@
 const swaggerJsdoc = require("swagger-jsdoc");
 const path = require("path");
 
+const SERVER_URL = process.env.RAILWAY_PUBLIC_DOMAIN
+    ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+    : `http://localhost:${process.env.PORT || 3000}`;
+
 const options = {
     definition: {
         openapi: "3.0.0",
@@ -11,7 +15,8 @@ const options = {
         },
         servers: [
             {
-                url: "http://localhost:3000"
+                url: SERVER_URL,
+                description: "Servidor da API"
             }
         ]
     },
@@ -23,8 +28,4 @@ const options = {
     ]
 };
 
-const spec = swaggerJsdoc(options);
-
-console.log(spec.paths);
-
-module.exports = spec;
+module.exports = swaggerJsdoc(options);
