@@ -13,11 +13,6 @@ const app = express();
 
 app.use(express.json());
 
-// Rota raiz adicionada para evitar o erro "CANNOT GET /"
-app.get("/", (req, res) => {
-    res.send("API do Chatbot LLM ativa! Acesse /api-docs para ver a documentação.");
-});
-
 app.use(chatRoutes);
 app.use(resumirRoutes);
 app.use(explicarCodigoRoutes);
@@ -28,8 +23,16 @@ app.use(
     swaggerUi.setup(swaggerSpec)
 );
 
-// Configuração de porta corrigida para o ambiente do Railway
+app.get("/", (req, res) => {
+    res.json({
+        projeto: "ChatBot LLM API",
+        status: "Online",
+        documentacao: "/api-docs"
+    });
+});
+
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Servidor rodando na porta ${PORT}`);
 });
